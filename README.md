@@ -75,9 +75,6 @@ Notes are mixed French and English.
 ### Diagrams — `Excalidraw/`
 - Hand-drawn diagrams: OSI model, IP addressing & subnetworks, VLAN, proxies, packet analysis, logic gates.
 
-### GitHub Analysis — `GitHub_Analysis/`
-- Structured retrospective of my [GitHub account](https://github.com/mot-prog) (2026-11-28): what each project proves I learned, skill clusters, growth trajectory — based on full clones, not just READMEs.
-
 ### Cheat sheets
 - `Obsidian_CheatList.md` — Obsidian syntax & workflow.
 - `Latex_Cheatlist.md` — LaTeX commands.
@@ -97,7 +94,6 @@ Notes are mixed French and English.
 | `Electronique/` | Analog electronics |
 | `AI/` | Local LLM experiments |
 | `Workflow_and_Tools/` | Git, Obsidian, machine setup |
-| `GitHub_Analysis/` | Retrospective analysis of my GitHub projects |
 | `Scripts/` | Utility shell scripts |
 | `Excalidraw/` | Diagrams |
 
