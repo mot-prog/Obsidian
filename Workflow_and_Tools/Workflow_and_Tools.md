@@ -14,5 +14,6 @@
 - [[git restore folder]]
 - [[git rm -r]]
 - [[git submodule add]]
+- [[Graphviz_Cluster_Layout_and_Sed_Macro_Pipeline]]
 - [[Prise_de_Not[[echo $?]]
 %% End Waypoint %%
