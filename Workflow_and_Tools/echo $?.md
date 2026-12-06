@@ -5,3 +5,4 @@ tags:
   - debugging
   - exit
 ---
+Print the last exit code.
