@@ -35,7 +35,7 @@ ip addr
 + `lo` : interface loopback (locale). Si on communique à cette addresse, littéralement on "parle à soi-même". Utilisée pour les services qui tournent sur la machine elle-même.
 + `enp8s0` : interface Ethernet filaire (carte réseau physique). Actuellement `DOWN` (pas de câble branché, état `NO-CARRIER`).
 + `wlp0s20f3` : interface Wi-Fi (carte réseau sans fil physique). Actuellement `UP` et connectée à un réseau.
-+ `tailscale0` : interface virtuelle Tailscale (réseau VPN mesh). Fournit une addresse IP stable (`100.124.135.103`) pour accéder à la machine depuis d'autres appareils du réseau Tailscale.
++ `tailscale0` : interface virtuelle Tailscale (réseau VPN mesh). Fournit une addresse IP (`100.124.135.103`) pour accéder à la machine depuis d'autres appareils du réseau Tailscale. ⚠️ Pas stable : les adresses CGNAT `100.x` sont **réattribuées quand un appareil se ré-enregistre** (logout/re-auth) — ne jamais les encoder en dur, récupérer l'IP courante avec `tailscale ip`. Voir [[Systems_and_Security/Linux/Configuration/Firewalld_Tailscale_Port_Exposure]].
 + `ztsjspchmi` : interface virtuelle (probablement un VPN ZeroTier ou similaire). Addresse dans le réseau `10.125.43.0/24`.
 
 ## Champs principaux de la sortie

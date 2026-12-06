@@ -28,3 +28,15 @@ source .venv/bin/activate
 
 # 5. Reinstall packages (e.g., lerobot) - this will be instant thanks to uv's cache
 uv pip install lerobot
+
+## Quand `pip install` est bloqué sur cette machine (PEP 668 + `~/.local` read-only)
+
+Root cause distinct d'un venv cassé : ici `pip install` échoue de deux façons — environnement *externally-managed* (PEP 668) **et** `~/.local` en lecture seule (donc `pip install --user` échoue aussi). Working pattern :
+
+```bash
+python3 -m venv .venv        # dans le repo
+echo .venv/ >> .gitignore
+.venv/bin/python3 script.py  # scipy 1.18.1 installé ainsi
+```
+
+> Source: DSH conversation "Windowing Exercise Markdown Update" (2026-11-20)

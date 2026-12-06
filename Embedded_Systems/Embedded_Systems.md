@@ -21,3 +21,10 @@ Firmware notes for microcontroller projects I designed and debugged myself: regi
 %% End Waypoint %%
 
 - Related domains: [[Programming/C/C]] (C tooling), [[Robotics/Robotics]] (Feetech servos are serial-bus MCUs — same mindset), [[Electronique/Electronique]] (PCB rules for these designs).
+
+> [!warning] ESP32-Dual-Mode-RC-Car is README-only
+> `git ls-files` on that repo shows only README/LICENSE/.gitignore — **no code is published**. The WebSocket/gyro UI, nRF24L01 link and FreeRTOS tasks are described in the README but absent from the repo (relevant for CV/resume claims).
+
+Analysis technique for public repos: clone read-only to a scratch dir (`.dsh/gha/clones/<repo>`), per-repo history via `git log --stat --format='%as %s'`.
+
+> Source: DSH conversation "GitHub Analysis to Obsidian Vault" (2026-11-28)

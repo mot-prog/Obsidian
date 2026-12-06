@@ -119,3 +119,9 @@ Preview the SDDM login theme in a safe test window without logging out:
 ```bash
 sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/eos-sddm-theme
 ```
+
+Kill a process by exact name (safe):
+```bash
+pkill -x spotify && sleep 3 && pgrep -x spotify   # confirm it is dead
+```
+Never `pkill -f spotify` — `-f` matches the full command line, including the shell running the pkill itself → the command kills its own shell and the app never closes.

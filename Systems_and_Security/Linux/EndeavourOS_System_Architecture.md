@@ -68,7 +68,9 @@ alias close_ssh='fusermount -u ~/ssh_vault'
 * **Spicetify Architecture:**
   * Core configuration: `~/.config/spicetify/config-xpui.ini`
   * AI Customization Workspace: `~/Projects/spicetify-custom/` with symlinks `themes` -> `~/.config/spicetify/Themes` and `extensions` -> `~/.config/spicetify/Extensions`.
-  * Binary permissions granted via `chmod a+wr` on `/opt/spotify` and `/opt/spotify/Apps`.
+  * Binary permissions granted via `chmod a+wr` on `/opt/spotify` and `/opt/spotify/Apps` — `spicetify apply` then works WITHOUT sudo.
+  * CLI from the `spicetify-cli` pacman/AUR package (2.46.2→2.46.4 seen; `spicetify version` subcommand removed in 2.46.4). `spicetify backup apply` patches the xpui bundle; `spicetify restore` = full undo. Backups accumulate in `~/.local/state/spicetify/Backup/` AND `~/.config/spicetify/backups/` (multi-hundred-MB snapshots) — reason NOT to `git init` `~/.config/spicetify`; version only `config-xpui.ini` via the workspace symlinks. Never edit the `[Backup]` section; don't clone the marketplace TS source into `CustomApps/marketplace` (blocks its prebuilt auto-download).
+  * Update gotchas (CLI bump or Spotify client update silently break theming): `spicetify restore backup apply`. Full gotcha mine: [[Systems_and_Security/Linux/Spicetify_Theming_Gotchas]].
 
 ### Steam, Geometry Dash & Minecraft
 * **Steam Client:** "Enable GPU accelerated rendering in web views" is disabled in `Steam > Settings > Interface` to prevent `steamwebhelper` refreshes when selecting games on hybrid Intel/Nvidia Wayland setups.
@@ -85,3 +87,4 @@ alias close_ssh='fusermount -u ~/ssh_vault'
 * **Configuration Root (`~/.dsh/`):** Restricted to mode `700`.
 * **Web Profile Config:** `~/.dsh/profiles/web/cordis.yml`
 * **Credentials File (`~/.dsh/.credentials.yaml`):** Strictly requires `chmod 600` (`-rw-------`). If permissions are wider (e.g., `644`), the `@deepseek-ai/dsh-credentials-local` plugin aborts startup at `assertOwnerOnly`.
+* **Host bundles:** live in `~/.dsh/bundles/<name>/`, linked from the profile at `profiles/web/package.json`; activation = insert rows in `profiles/web/cordis.patch.yml` (deleting rows does NOT disable — disable-state persists in the bundle's package.json). Gotchas: [[AI/Dsh_Bundle_Plugin_Gotchas]].
